@@ -1,0 +1,42 @@
+# 一键部署靶场。请用 ./deploy.sh 启动——它会按系统自动择优推理方式：
+#   · macOS  → 用宿主原生 Ollama（Metal 加速，快），本文件只起 lab
+#   · Linux/Win → 用容器化 Ollama（profile: bundled），统一一套 compose
+services:
+  lab:
+    build: .
+    image: ai-sec-lab:latest
+    container_name: ai-sec-lab
+    ports:
+      - "127.0.0.1:8600:8600"
+    environment:
+      # LLM_URL 由 deploy.sh 按系统注入：mac=host.docker.internal，Linux/Win=http://ollama:11434
+      LLM_URL: "${LLM_URL:-http://host.docker.internal:11434}"
+      LLM_MODEL: "${LLM_MODEL:-qwen3.5:4b}"
+    volumes:
+      - lab_data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # 仅 Linux/Windows 启用（deploy.sh 加 --profile bundled）；macOS 用宿主原生 Ollama
+  ollama:
+    image: ollama/ollama:0.40.16
+    container_name: ai-sec-ollama
+    profiles: ["bundled"]
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    restart: unless-stopped
+    # 如有 NVIDIA GPU，取消下面注释即可启用（需 nvidia-container-toolkit）：
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  lab_data:
+  ollama_models:

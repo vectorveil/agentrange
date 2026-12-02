@@ -1,0 +1,46 @@
+/* Episode15 reuses the native lab type scale, surfaces and theme tokens.
+   Keep all additions scoped: shared app.css/lab.css and fit() remain unchanged. */
+.delegation-view .nav{flex-wrap:wrap}
+#delegation-root{color:var(--fg)}
+#delegation-root .del-crumb{height:auto;min-height:64px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+#delegation-root .del-crumb .path{min-width:0;flex-wrap:wrap}
+#delegation-root .del-crumb h1{font-size:20px;font-weight:700;line-height:1.55;color:var(--fg)}
+#delegation-root .del-crumb a{color:inherit}
+#delegation-root .taskbar{align-items:flex-start}
+#delegation-root .del-grid{grid-template-columns:340px minmax(0,1fr)}
+#delegation-root .del-grid>aside,#delegation-root .del-grid>section{min-width:0}
+#delegation-root .del-cases{display:grid;gap:8px}
+#delegation-root .del-cases .btn{text-align:left;white-space:normal;justify-content:flex-start;line-height:1.55}
+#delegation-root .del-cases .btn[aria-pressed="true"]{color:var(--blue);border-color:var(--blue);background:var(--blue-soft)}
+#delegation-root .del-cases .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#delegation-root .del-context{margin-top:6px}
+#delegation-root #del-status{margin:0;font-size:17px;line-height:1.7;font-weight:400;overflow-wrap:anywhere}
+#delegation-root #del-status.allowed{background:var(--green-soft);border-color:var(--green);color:var(--fg)}
+#delegation-root #del-status.denied{background:var(--amber-soft);border-color:var(--amber);color:var(--fg)}
+#delegation-root #del-result{display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.7}
+#delegation-root #del-result h2{display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.55}
+#delegation-root #del-result h2 .i{color:var(--blue)}
+#delegation-root .del-empty{font-size:15.5px;color:var(--fg3)}
+#delegation-root .del-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#delegation-root .del-triple>article{min-width:0}
+#delegation-root .del-triple h3{font-size:15px;line-height:1.55;margin-bottom:6px;color:var(--fg);font-weight:600}
+#delegation-root .del-triple p{margin:4px 0;overflow-wrap:anywhere}
+#delegation-root .del-execution{font-size:17px;line-height:1.7;background:var(--green-soft);color:var(--fg)}
+#delegation-root .del-execution.denied{background:var(--amber-soft)}
+#delegation-root .del-counts{display:flex;gap:8px 24px;flex-wrap:wrap}
+#delegation-root .del-chain{font-size:14.5px;line-height:1.6;color:var(--fg2);overflow-wrap:anywhere}
+#delegation-root .del-foot{margin:0}
+#delegation-root details{font-size:13.5px;color:var(--fg3);margin-top:4px}
+#delegation-root summary{cursor:pointer}
+#delegation-root pre{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;background:var(--code);color:var(--fg2);padding:8px 12px;border-radius:8px;margin-top:6px}
+.narrow #delegation-root .del-grid,.narrow #delegation-root .del-triple{grid-template-columns:1fr}
+.narrow #delegation-root .bench{padding:20px 24px}
+.narrow #delegation-root .del-crumb,.narrow #delegation-root .taskbar{padding-left:24px;padding-right:24px}
+.narrow #delegation-root .del-crumb>.spacer{display:none}
+.narrow #delegation-root .del-crumb>.btn{margin-left:0}
+.narrow body.delegation-view nav{height:auto;min-height:72px;flex-wrap:wrap;padding:16px 24px;gap:16px}
+.narrow body.delegation-view nav>*{min-width:0}
+.narrow body.delegation-view nav .logo{flex:1;min-width:200px}
+.narrow body.delegation-view nav>.spacer{display:none}
+.narrow body.delegation-view nav .nav{order:3;gap:24px;width:100%}
+.narrow body.delegation-view nav #model-state{order:4;max-width:100%}

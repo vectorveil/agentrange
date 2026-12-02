@@ -1,0 +1,73 @@
+/* Language controls are independent of route renders and running experiments. */
+html[lang="en"] nav{gap:16px;flex-wrap:wrap;height:auto;min-height:82px}
+html[lang="en"] .nav,html[lang="en"] .toggle{flex-shrink:0}
+html[lang="en"] .brand small{white-space:nowrap}
+html[lang="en"] .cat h3{font-size:23px;line-height:1.25;min-height:58px}
+html[lang="en"] .cat .desc{line-height:1.5;min-height:74px}
+html[lang="en"] .cat .meta{flex-wrap:wrap;gap:6px}
+html[lang="en"] .sub h3{line-height:1.35}
+html[lang="en"] .crumb{flex-wrap:wrap;height:auto;min-height:70px;gap:12px;padding-top:12px;padding-bottom:12px}
+html[lang="en"] .taskbar{height:auto;min-height:58px;line-height:1.5;flex-wrap:wrap}
+html[lang="en"] .io-h{flex-wrap:wrap;gap:10px}
+html[lang="en"] .io-h h3{line-height:1.4}
+html[lang="en"] .defr{height:auto;min-height:50px}
+html[lang="en"] .fn span{white-space:normal;overflow-wrap:anywhere}
+html[lang="en"] .btn{white-space:normal;text-align:center}
+html[lang="en"] .bench>*{min-width:0}
+html[lang="en"] .drawer{width:min(920px,94vw)}
+html[lang="en"] .login h1{font-size:40px!important;line-height:1.25}
+@media(max-width:800px){html[lang="en"] .brand small{white-space:normal}html[lang="en"] .cat h3{font-size:21px}}
+
+html[lang="en"] .cat{height:auto;min-height:356px}
+html[lang="en"] .cat .desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+html[lang="en"] .hero{gap:24px}
+html[lang="en"] .hero>div:first-child{flex:1;min-width:0}
+html[lang="en"] .stats{flex-shrink:0}
+html[lang="en"] .stat{min-width:185px}
+html[lang="en"] .stat b{white-space:nowrap}
+html[lang="en"] .lfeat{flex-wrap:wrap;font-size:17px}
+
+@media(max-width:800px){
+ html[lang="en"]{zoom:1!important;--z:1!important}
+ html[lang="en"] .grid{grid-template-columns:1fr}
+ html[lang="en"] .home{padding:24px 16px}
+ html[lang="en"] .hero{flex-direction:column;align-items:stretch}
+ html[lang="en"] .cat{min-height:0}
+ html[lang="en"] .cat h3,html[lang="en"] .cat .desc{min-height:0}
+ html[lang="en"] .nav{flex-wrap:wrap;gap:16px}
+ html[lang="en"] .pill{max-width:100%;overflow-wrap:anywhere}
+ html[lang="en"] .login{display:block}
+ html[lang="en"] .lside{display:none}
+ html[lang="en"] .lform{padding:80px 16px}
+ html[lang="en"] .lbox{width:100%;max-width:100%}
+}
+/* Compact language selection integrated into navigation, login and lesson headers. */
+#language-switch{position:static;display:inline-flex;align-items:center;flex-shrink:0;gap:2px;height:36px;margin:0;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:none;zoom:1}
+#language-switch button{appearance:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:44px;margin:0;padding:4px 10px;border:0;border-radius:999px;background:transparent;color:var(--fg2);font:600 13px/20px system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s}
+#language-switch button:hover:not([aria-pressed="true"]){background:var(--panel);color:var(--fg)}
+#language-switch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+#language-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+body>#language-switch{display:none}
+#app>nav{height:auto;min-height:72px;flex-wrap:wrap;gap:24px;padding-top:14px;padding-bottom:14px}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0;margin-left:auto;flex-shrink:0}
+.header-language,.drawer-language{display:flex;align-items:center;flex-shrink:0}
+.header-actions #model-state{display:flex;min-width:0}
+.header-actions .pill{height:36px;padding:5px 10px;font-size:14px;white-space:nowrap}
+.header-actions .toggle{height:36px;padding:3px}
+.header-actions .toggle span{height:28px;padding:4px 10px;font-size:13px;line-height:20px}
+.login{position:relative}
+.login-language{position:absolute;top:24px;right:32px;z-index:5;display:flex}
+.drawer .dh>div:nth-child(2){flex:1;min-width:0}
+.drawer .dh .ico,.drawer .dh .x{flex-shrink:0}
+.drawer-language{margin-left:auto}
+.drawer .dh .x{margin-left:0}
+@media(max-width:1100px){.header-actions{flex-wrap:wrap;gap:8px}}
+@media(max-width:800px){
+ #app>nav{gap:14px;padding:16px}
+ .header-actions{width:100%;margin-left:0;justify-content:flex-end}
+ .header-actions #model-state{max-width:100%}
+ .header-actions #model-state .pill{overflow-wrap:anywhere;white-space:normal;height:auto;min-height:36px}
+ .login-language{top:20px;right:20px}
+ .drawer .dh{flex-wrap:wrap;gap:10px;padding:16px}
+ .drawer .dh>div:nth-child(2){flex-basis:calc(100% - 56px)}
+}

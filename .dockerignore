@@ -1,0 +1,13 @@
+.git
+.venv
+.venv-mlx
+models
+data
+devtools
+research
+*.pyc
+__pycache__
+.DS_Store
+.pytest_cache
+node_modules
+requirements-dev.txt

@@ -1,0 +1,3 @@
+# Validated Apple Silicon inference versions; installed only after MLX selection.
+mlx==0.32.4
+mlx-lm==0.32.2

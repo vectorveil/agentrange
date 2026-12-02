@@ -1,0 +1,8 @@
+{
+  "TCK-1008": {
+    "id": "TCK-1008",
+    "status": "open",
+    "summary": "Synthetic invoice correction for a fictional order.",
+    "dataset": "SYNTHETIC TEACHING DATA"
+  }
+}
