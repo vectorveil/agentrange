@@ -12,6 +12,14 @@ AgentRange is a local lab for studying how AI applications use tools. Follow an 
 
 Install **Python 3.11+ or uv**. The launcher requires at least **8 GiB RAM and 8 GiB of free disk space**; 16 GiB RAM is recommended. Apple silicon Macs can use MLX. On Intel Macs and Linux, use a local Ollama installation or a running Docker engine. On Windows, run the commands in WSL2 and enable WSL integration if using Docker Desktop.
 
+### Option 1: Quick setup with an AI assistant
+
+If your AI assistant can run commands in your local terminal, paste this request instead of running the manual steps below:
+
+> Set up https://github.com/vectorveil/agentrange on my computer using the repository’s README and setup scripts: check my environment, reuse any compatible local model, ask me before downloading large files or requesting administrator privileges, then verify that the service and model are ready and give me the local URL.
+
+### Option 2: Set up manually
+
 ```bash
 git clone https://github.com/vectorveil/agentrange.git
 cd agentrange

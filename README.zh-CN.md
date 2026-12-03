@@ -12,6 +12,14 @@ AgentRange 是一个在本机运行的 AI 应用安全教学靶场。你可以�
 
 准备 **Python 3.11+ 或 uv**。启动器要求至少 **8 GiB 内存、8 GiB 可用磁盘**，建议 16 GiB 内存。Apple 芯片 Mac 可使用 MLX；Intel Mac 和 Linux 可使用本地 Ollama 或已运行的 Docker。Windows 请在 WSL2 中运行；使用 Docker Desktop 时启用 WSL 集成。
 
+### 方式一：让 AI 助手快速安装
+
+如果你的 AI 助手能在本机终端执行命令，复制下面这句话给它即可，不必再手动执行方式二：
+
+> 请按照 https://github.com/vectorveil/agentrange 的 README，用项目自带的脚本在我的电脑上部署靶场：先检查环境，优先复用已有的兼容模型，下载大文件或需要管理员权限前先问我，最后确认服务和模型都已就绪，并告诉我本机访问地址。
+
+### 方式二：手动安装
+
 ```bash
 git clone https://github.com/vectorveil/agentrange.git
 cd agentrange
